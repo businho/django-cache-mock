@@ -8,7 +8,7 @@ packages = [{include = "django_cache_mock"}]
 
 [tool.poetry.dependencies]
 python = "^3.8"
-django = "^3 || ^4"
+django = ">=3"
 mockcache3 = { version = "*", optional = true }
 fakeredis = { version = "*", optional = true }
 redislite = { version = "*", optional = true }
