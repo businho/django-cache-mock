@@ -7,18 +7,21 @@ readme = "README.md"
 packages = [{include = "django_cache_mock"}]
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = ">=3.10"
 django = ">=3"
 mockcache3 = { version = "*", optional = true }
 fakeredis = { version = "*", optional = true }
 redislite = { version = "*", optional = true }
 django-redis = { version = "*", optional = true }
 
-[tool.poetry.group.dev.dependencies]
-pytest = "*"
-pytest-black = "*"
-pytest-cov = "*"
-pytest-ruff = "*"
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=7",
+    "pytest-ruff>=0.6",
+    # Pinned, because a new release of ruff can bring new rules.
+    "ruff==0.17.8",
+]
 
 [tool.poetry.extras]
 mockcache = ["mockcache3"]
@@ -40,10 +43,13 @@ show_missing = true
 
 [tool.ruff]
 line-length = 88
-select = ["F", "E", "W", "I001"]
+
+[tool.ruff.lint]
+# Explicit, because the default rules change between releases of ruff.
+select = ["E", "F", "W", "I"]
 
 [tool.pytest.ini_options]
-addopts = "--cov --black --ruff"
+addopts = "--cov --ruff --ruff-format"
 filterwarnings = ["ignore::DeprecationWarning", "ignore::pytest.PytestWarning"]
 
 [tool.poetry-dynamic-versioning]
